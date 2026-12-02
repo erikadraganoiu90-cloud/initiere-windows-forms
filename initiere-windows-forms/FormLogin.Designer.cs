@@ -53,7 +53,6 @@
             txtEmail.Name = "txtEmail";
             txtEmail.Size = new Size(125, 27);
             txtEmail.TabIndex = 1;
-            txtEmail.TextChanged += txtEmail_TextChanged;
             // 
             // lblPin
             // 

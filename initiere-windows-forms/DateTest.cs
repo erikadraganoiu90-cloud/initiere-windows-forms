@@ -18,7 +18,7 @@ namespace initiere_windows_forms
         public static List<Course> Courses()
         {
             List<Course> courses = new List<Course>();
-            courses.Add(new Course("Introducere în C#", "Programare", 450m, 20, new DateTime(2026, 11, 2), 18));
+            courses.Add(new Course("Introducere în C#", "Programare", 450m, 20, new DateTime(2026, 11, 2), 18));  
             courses.Add(new Course("SQL pentru începători", "Baze de date", 380m, 15, new DateTime(2026, 11, 9), 15));
             courses.Add(new Course("Python de la zero", "Programare", 420m, 25, new DateTime(2026, 12, 7), 25));
             courses.Add(new Course("Algebră clasa a IX-a", "Matematică", 300m, 12, new DateTime(2026, 12, 14), 4));

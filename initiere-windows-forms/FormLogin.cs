@@ -23,7 +23,7 @@ namespace initiere_windows_forms
 
         private void btnIntra_Click(object sender, EventArgs e)
         {
-            txtEmail.Font = new Font(txtEmail.Font.FontFamily, 10);
+             
             foreach (Student student in DateTest.Students())
             {
                 if (student.Email.Equals(txtEmail.Text) && student.Password.Equals(textParola.Text))
@@ -35,11 +35,6 @@ namespace initiere_windows_forms
 
                 }
             }
-        }
-
-        private void txtEmail_TextChanged(object sender, EventArgs e)
-        {
-
         }
     }
 }

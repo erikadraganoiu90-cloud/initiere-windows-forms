@@ -1,11 +1,8 @@
 ﻿using initiere_windows_forms;
 using System;
 using System.Collections.Generic;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.ComponentModel;
 using System.Data;
-using System.Drawing;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
@@ -22,12 +19,17 @@ namespace initiere_windows_forms
         private BindingList<Course> cursuri;
         private Font fontInitiala;
 
-
+        private readonly System.Windows.Forms.Timer ceasTimer = new System.Windows.Forms.Timer();
 
         public FormaPrincipala(Student student)
         {
             InitializeComponent();
-            tabPage6.Controls.Add(lstStudenti);
+            lblCeas.Text = "00:00:00";
+            chkCeasPornit.Checked = false;
+            pictureBoxPoza.SizeMode = PictureBoxSizeMode.Zoom;
+            ceasTimer.Interval = 1000;
+
+            tabPageStudenti.Controls.Add(lstStudenti);
             this.student = student;
 
         }
@@ -187,41 +189,35 @@ namespace initiere_windows_forms
                 lblProba.BackColor = Color.Transparent;
         }
 
-
-        private void lblSalut_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void studentiToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Studenti.SelectedIndex = 0;
+            TabControlPrincipal.SelectedIndex = 0;
         }
 
         private void cursuriToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Studenti.SelectedIndex = 1;
+            TabControlPrincipal.SelectedIndex = 1;
         }
 
         private void optiuniToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Studenti.SelectedIndex = 2;
+            TabControlPrincipal.SelectedIndex = 2;
         }
 
         private void inscriereToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Studenti.SelectedIndex = 3;
+            TabControlPrincipal.SelectedIndex = 3;
         }
 
         private void pozaSiCeasToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Studenti.SelectedIndex = 4;
+            TabControlPrincipal.SelectedIndex = 4;
         }
 
         private void ceMaiFaciToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            DialogResult raspuns = MessageBox.Show("Sigur vrei sa iesi?",
-                "Iesire", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DialogResult raspuns = MessageBox.Show("Sigur vrei să ieși?",
+                "Ieșire", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (raspuns == DialogResult.Yes)
             {
                 Application.Exit();
@@ -247,11 +243,6 @@ namespace initiere_windows_forms
                     lstStudenti.Items.Add(student);
                 }
             }
-
-        }
-
-        private void lblEmail_Click(object sender, EventArgs e)
-        {
 
         }
 
@@ -321,16 +312,6 @@ namespace initiere_windows_forms
 
         }
 
-        private void lblNume_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void chkBold_CheckedChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void btnInscrieMa_Click(object sender, EventArgs e)
         {
             if (cmbCurs.SelectedItem is not Course curs)
@@ -369,6 +350,16 @@ namespace initiere_windows_forms
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
 
+        }
+
+        private void timer1_Tick(object sender, EventArgs e)
+        {
+
+        }
+
+        private void trkLocuriDorite_Scroll(object sender, EventArgs e)
+        {
+            lblValoareLocuriDorite.Text = trkLocuriDorite.Value.ToString();
         }
     }
 }
