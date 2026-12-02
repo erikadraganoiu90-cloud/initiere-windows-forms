@@ -28,7 +28,49 @@
         /// </summary>
         private void InitializeComponent()
         {
-            menuStrip1 = new MenuStrip();
+            lblSalut = new Label();
+            lblNume = new Label();
+            lblEmail = new Label();
+            lblVarsta = new Label();
+            btnSterge = new Button();
+            txtPrenume = new TextBox();
+            btnAdauga = new Button();
+            tabPage5 = new TabPage();
+            tabPage4 = new TabPage();
+            tabPage3 = new TabPage();
+            tabPage2 = new TabPage();
+            tabPage1 = new TabPage();
+            cmbFiltru = new ComboBox();
+            lstStudenti = new ListBox();
+            Studenti = new TabControl();
+            tabPage6 = new TabPage();
+            tabPage7 = new TabPage();
+            dgvCursuri = new DataGridView();
+            tabPage8 = new TabPage();
+            grpFundal = new GroupBox();
+            rbFundalGalben = new RadioButton();
+            rbFundalAlb = new RadioButton();
+            grpCuloare = new GroupBox();
+            rbAlbastru = new RadioButton();
+            rbRosu = new RadioButton();
+            rbNegru = new RadioButton();
+            chkItalic = new CheckBox();
+            chkBold = new CheckBox();
+            lblProba = new Label();
+            tabPage9 = new TabPage();
+            btnInscrieMa = new Button();
+            lblLocuriOcupateText = new Label();
+            lblLocuriOcupate = new Label();
+            lblCurs = new Label();
+            prgLocuriOcupate = new ProgressBar();
+            lblLocuriDorite = new Label();
+            trkLocuriDorite = new TrackBar();
+            lblDataInscrierii = new Label();
+            dtpDataInscrierii = new DateTimePicker();
+            lblVarstaInscriere = new Label();
+            nudVarsta = new NumericUpDown();
+            cmbCurs = new ComboBox();
+            tabPage10 = new TabPage();
             contToolStripMenuItem = new ToolStripMenuItem();
             erikaToolStripMenuItem = new ToolStripMenuItem();
             ceMaiFaciToolStripMenuItem = new ToolStripMenuItem();
@@ -39,26 +81,472 @@
             optiuniToolStripMenuItem = new ToolStripMenuItem();
             inscriereToolStripMenuItem = new ToolStripMenuItem();
             pozaSiCeasToolStripMenuItem = new ToolStripMenuItem();
-            Studenti = new TabControl();
-            tabPage1 = new TabPage();
-            tabPage2 = new TabPage();
-            tabPage3 = new TabPage();
-            tabPage4 = new TabPage();
-            tabPage5 = new TabPage();
-            lblSalut = new Label();
-            menuStrip1.SuspendLayout();
+            menuStrip1 = new MenuStrip();
+            btnAlegePoza = new Button();
+            pictureBoxPoza = new PictureBox();
+            lblCeas = new Label();
+            chkCeasPornit = new CheckBox();
             Studenti.SuspendLayout();
+            tabPage6.SuspendLayout();
+            tabPage7.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvCursuri).BeginInit();
+            tabPage8.SuspendLayout();
+            grpFundal.SuspendLayout();
+            grpCuloare.SuspendLayout();
+            tabPage9.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)trkLocuriDorite).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudVarsta).BeginInit();
+            tabPage10.SuspendLayout();
+            menuStrip1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxPoza).BeginInit();
             SuspendLayout();
             // 
-            // menuStrip1
+            // lblSalut
             // 
-            menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { contToolStripMenuItem, bineToolStripMenuItem });
-            menuStrip1.Location = new Point(0, 0);
-            menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(800, 28);
-            menuStrip1.TabIndex = 0;
-            menuStrip1.Text = "menuStrip1";
+            lblSalut.AutoSize = true;
+            lblSalut.Location = new Point(16, 48);
+            lblSalut.Name = "lblSalut";
+            lblSalut.Size = new Size(42, 20);
+            lblSalut.TabIndex = 2;
+            lblSalut.Text = "Salut";
+            lblSalut.Click += lblSalut_Click;
+            // 
+            // lblNume
+            // 
+            lblNume.AutoSize = true;
+            lblNume.Location = new Point(584, 76);
+            lblNume.Name = "lblNume";
+            lblNume.Size = new Size(62, 20);
+            lblNume.TabIndex = 3;
+            lblNume.Text = "Nume: -";
+            lblNume.Click += lblNume_Click;
+            // 
+            // lblEmail
+            // 
+            lblEmail.AutoSize = true;
+            lblEmail.Location = new Point(587, 107);
+            lblEmail.Name = "lblEmail";
+            lblEmail.Size = new Size(59, 20);
+            lblEmail.TabIndex = 4;
+            lblEmail.Text = "Email: -";
+            lblEmail.Click += lblEmail_Click;
+            // 
+            // lblVarsta
+            // 
+            lblVarsta.AutoSize = true;
+            lblVarsta.Location = new Point(587, 139);
+            lblVarsta.Name = "lblVarsta";
+            lblVarsta.Size = new Size(62, 20);
+            lblVarsta.TabIndex = 5;
+            lblVarsta.Text = "Varsta: -";
+            // 
+            // btnSterge
+            // 
+            btnSterge.Enabled = false;
+            btnSterge.Location = new Point(408, 411);
+            btnSterge.Name = "btnSterge";
+            btnSterge.Size = new Size(94, 29);
+            btnSterge.TabIndex = 6;
+            btnSterge.Text = "Sterge";
+            btnSterge.UseVisualStyleBackColor = true;
+            btnSterge.Click += btnSterge_Click;
+            // 
+            // txtPrenume
+            // 
+            txtPrenume.Location = new Point(12, 411);
+            txtPrenume.Name = "txtPrenume";
+            txtPrenume.Size = new Size(259, 27);
+            txtPrenume.TabIndex = 7;
+            txtPrenume.TextChanged += txtPrenume_TextChanged;
+            // 
+            // btnAdauga
+            // 
+            btnAdauga.Enabled = false;
+            btnAdauga.Location = new Point(292, 411);
+            btnAdauga.Name = "btnAdauga";
+            btnAdauga.Size = new Size(94, 29);
+            btnAdauga.TabIndex = 8;
+            btnAdauga.Text = "Adauga";
+            btnAdauga.UseVisualStyleBackColor = true;
+            btnAdauga.Click += btnAdauga_Click;
+            // 
+            // tabPage5
+            // 
+            tabPage5.Location = new Point(4, 29);
+            tabPage5.Name = "tabPage5";
+            tabPage5.Size = new Size(368, 92);
+            tabPage5.TabIndex = 4;
+            tabPage5.Text = "Poza si ceas";
+            tabPage5.UseVisualStyleBackColor = true;
+            // 
+            // tabPage4
+            // 
+            tabPage4.Location = new Point(4, 29);
+            tabPage4.Name = "tabPage4";
+            tabPage4.Size = new Size(368, 92);
+            tabPage4.TabIndex = 3;
+            tabPage4.Text = "Inscriere";
+            tabPage4.UseVisualStyleBackColor = true;
+            // 
+            // tabPage3
+            // 
+            tabPage3.Location = new Point(4, 29);
+            tabPage3.Name = "tabPage3";
+            tabPage3.Size = new Size(368, 92);
+            tabPage3.TabIndex = 2;
+            tabPage3.Text = " Optiuni";
+            tabPage3.UseVisualStyleBackColor = true;
+            // 
+            // tabPage2
+            // 
+            tabPage2.Location = new Point(4, 29);
+            tabPage2.Name = "tabPage2";
+            tabPage2.Padding = new Padding(3);
+            tabPage2.Size = new Size(368, 92);
+            tabPage2.TabIndex = 1;
+            tabPage2.Text = "Cursuri";
+            tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // tabPage1
+            // 
+            tabPage1.Location = new Point(4, 29);
+            tabPage1.Name = "tabPage1";
+            tabPage1.Padding = new Padding(3);
+            tabPage1.Size = new Size(368, 92);
+            tabPage1.TabIndex = 0;
+            tabPage1.Text = "Studenti";
+            tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // cmbFiltru
+            // 
+            cmbFiltru.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbFiltru.FormattingEnabled = true;
+            cmbFiltru.Items.AddRange(new object[] { "Toti", "Sub 18", "18+" });
+            cmbFiltru.Location = new Point(-4, 0);
+            cmbFiltru.Name = "cmbFiltru";
+            cmbFiltru.Size = new Size(372, 28);
+            cmbFiltru.TabIndex = 1;
+            cmbFiltru.SelectedIndexChanged += cmbFiltru_SelectedIndexChanged;
+            // 
+            // lstStudenti
+            // 
+            lstStudenti.FormattingEnabled = true;
+            lstStudenti.Location = new Point(3, 34);
+            lstStudenti.Name = "lstStudenti";
+            lstStudenti.Size = new Size(376, 164);
+            lstStudenti.TabIndex = 0;
+            lstStudenti.SelectedIndexChanged += lstStudenti_SelectedIndexChanged;
+            // 
+            // Studenti
+            // 
+            Studenti.Controls.Add(tabPage6);
+            Studenti.Controls.Add(tabPage7);
+            Studenti.Controls.Add(tabPage8);
+            Studenti.Controls.Add(tabPage9);
+            Studenti.Controls.Add(tabPage10);
+            Studenti.Location = new Point(12, 92);
+            Studenti.Name = "Studenti";
+            Studenti.SelectedIndex = 0;
+            Studenti.Size = new Size(542, 313);
+            Studenti.TabIndex = 9;
+            // 
+            // tabPage6
+            // 
+            tabPage6.Controls.Add(cmbFiltru);
+            tabPage6.Controls.Add(lstStudenti);
+            tabPage6.Location = new Point(4, 29);
+            tabPage6.Name = "tabPage6";
+            tabPage6.Padding = new Padding(3);
+            tabPage6.Size = new Size(534, 280);
+            tabPage6.TabIndex = 0;
+            tabPage6.Text = "Studenti";
+            tabPage6.UseVisualStyleBackColor = true;
+            // 
+            // tabPage7
+            // 
+            tabPage7.Controls.Add(dgvCursuri);
+            tabPage7.Location = new Point(4, 29);
+            tabPage7.Name = "tabPage7";
+            tabPage7.Padding = new Padding(3);
+            tabPage7.Size = new Size(534, 280);
+            tabPage7.TabIndex = 1;
+            tabPage7.Text = "Cursuri";
+            tabPage7.UseVisualStyleBackColor = true;
+            // 
+            // dgvCursuri
+            // 
+            dgvCursuri.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvCursuri.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvCursuri.Dock = DockStyle.Fill;
+            dgvCursuri.Location = new Point(3, 3);
+            dgvCursuri.Name = "dgvCursuri";
+            dgvCursuri.RowHeadersWidth = 51;
+            dgvCursuri.Size = new Size(528, 274);
+            dgvCursuri.TabIndex = 0;
+            // 
+            // tabPage8
+            // 
+            tabPage8.Controls.Add(grpFundal);
+            tabPage8.Controls.Add(grpCuloare);
+            tabPage8.Controls.Add(chkItalic);
+            tabPage8.Controls.Add(chkBold);
+            tabPage8.Controls.Add(lblProba);
+            tabPage8.Location = new Point(4, 29);
+            tabPage8.Name = "tabPage8";
+            tabPage8.Size = new Size(534, 280);
+            tabPage8.TabIndex = 2;
+            tabPage8.Text = "Optiuni";
+            tabPage8.UseVisualStyleBackColor = true;
+            // 
+            // grpFundal
+            // 
+            grpFundal.Controls.Add(rbFundalGalben);
+            grpFundal.Controls.Add(rbFundalAlb);
+            grpFundal.Location = new Point(248, 76);
+            grpFundal.Name = "grpFundal";
+            grpFundal.Size = new Size(250, 125);
+            grpFundal.TabIndex = 4;
+            grpFundal.TabStop = false;
+            grpFundal.Text = "Fundal";
+            // 
+            // rbFundalGalben
+            // 
+            rbFundalGalben.AutoSize = true;
+            rbFundalGalben.Location = new Point(23, 70);
+            rbFundalGalben.Name = "rbFundalGalben";
+            rbFundalGalben.Size = new Size(124, 24);
+            rbFundalGalben.TabIndex = 1;
+            rbFundalGalben.TabStop = true;
+            rbFundalGalben.Text = "Fundal galben";
+            rbFundalGalben.UseVisualStyleBackColor = true;
+            // 
+            // rbFundalAlb
+            // 
+            rbFundalAlb.AutoSize = true;
+            rbFundalAlb.Location = new Point(19, 29);
+            rbFundalAlb.Name = "rbFundalAlb";
+            rbFundalAlb.Size = new Size(99, 24);
+            rbFundalAlb.TabIndex = 0;
+            rbFundalAlb.TabStop = true;
+            rbFundalAlb.Text = "Fundal alb";
+            rbFundalAlb.UseVisualStyleBackColor = true;
+            // 
+            // grpCuloare
+            // 
+            grpCuloare.Controls.Add(rbAlbastru);
+            grpCuloare.Controls.Add(rbRosu);
+            grpCuloare.Controls.Add(rbNegru);
+            grpCuloare.Location = new Point(96, 76);
+            grpCuloare.Name = "grpCuloare";
+            grpCuloare.Size = new Size(146, 125);
+            grpCuloare.TabIndex = 3;
+            grpCuloare.TabStop = false;
+            grpCuloare.Text = "Culoare";
+            // 
+            // rbAlbastru
+            // 
+            rbAlbastru.AutoSize = true;
+            rbAlbastru.Location = new Point(5, 95);
+            rbAlbastru.Name = "rbAlbastru";
+            rbAlbastru.Size = new Size(85, 24);
+            rbAlbastru.TabIndex = 2;
+            rbAlbastru.TabStop = true;
+            rbAlbastru.Text = "Albastru";
+            rbAlbastru.UseVisualStyleBackColor = true;
+            // 
+            // rbRosu
+            // 
+            rbRosu.AutoSize = true;
+            rbRosu.Location = new Point(5, 62);
+            rbRosu.Name = "rbRosu";
+            rbRosu.Size = new Size(62, 24);
+            rbRosu.TabIndex = 1;
+            rbRosu.TabStop = true;
+            rbRosu.Text = "Rosu";
+            rbRosu.UseVisualStyleBackColor = true;
+            // 
+            // rbNegru
+            // 
+            rbNegru.AutoSize = true;
+            rbNegru.Location = new Point(6, 26);
+            rbNegru.Name = "rbNegru";
+            rbNegru.Size = new Size(71, 24);
+            rbNegru.TabIndex = 0;
+            rbNegru.TabStop = true;
+            rbNegru.Text = "Negru";
+            rbNegru.UseVisualStyleBackColor = true;
+            // 
+            // chkItalic
+            // 
+            chkItalic.AutoSize = true;
+            chkItalic.Location = new Point(27, 126);
+            chkItalic.Name = "chkItalic";
+            chkItalic.Size = new Size(63, 24);
+            chkItalic.TabIndex = 2;
+            chkItalic.Text = "Italic";
+            chkItalic.UseVisualStyleBackColor = true;
+            // 
+            // chkBold
+            // 
+            chkBold.AutoSize = true;
+            chkBold.Location = new Point(27, 96);
+            chkBold.Name = "chkBold";
+            chkBold.Size = new Size(62, 24);
+            chkBold.TabIndex = 1;
+            chkBold.Text = "Bold";
+            chkBold.UseVisualStyleBackColor = true;
+            chkBold.CheckedChanged += chkBold_CheckedChanged;
+            // 
+            // lblProba
+            // 
+            lblProba.AutoSize = true;
+            lblProba.Location = new Point(16, 18);
+            lblProba.Name = "lblProba";
+            lblProba.Size = new Size(205, 20);
+            lblProba.TabIndex = 0;
+            lblProba.Text = "Text de proba MyCodeSchool";
+            // 
+            // tabPage9
+            // 
+            tabPage9.Controls.Add(btnInscrieMa);
+            tabPage9.Controls.Add(lblLocuriOcupateText);
+            tabPage9.Controls.Add(lblLocuriOcupate);
+            tabPage9.Controls.Add(lblCurs);
+            tabPage9.Controls.Add(prgLocuriOcupate);
+            tabPage9.Controls.Add(lblLocuriDorite);
+            tabPage9.Controls.Add(trkLocuriDorite);
+            tabPage9.Controls.Add(lblDataInscrierii);
+            tabPage9.Controls.Add(dtpDataInscrierii);
+            tabPage9.Controls.Add(lblVarstaInscriere);
+            tabPage9.Controls.Add(nudVarsta);
+            tabPage9.Controls.Add(cmbCurs);
+            tabPage9.Location = new Point(4, 29);
+            tabPage9.Name = "tabPage9";
+            tabPage9.Size = new Size(534, 280);
+            tabPage9.TabIndex = 3;
+            tabPage9.Text = "Inscriere";
+            tabPage9.UseVisualStyleBackColor = true;
+            // 
+            // btnInscrieMa
+            // 
+            btnInscrieMa.Location = new Point(125, 248);
+            btnInscrieMa.Name = "btnInscrieMa";
+            btnInscrieMa.Size = new Size(94, 29);
+            btnInscrieMa.TabIndex = 11;
+            btnInscrieMa.Text = "Inscrie-ma";
+            btnInscrieMa.UseVisualStyleBackColor = true;
+            btnInscrieMa.Click += btnInscrieMa_Click;
+            // 
+            // lblLocuriOcupateText
+            // 
+            lblLocuriOcupateText.AutoSize = true;
+            lblLocuriOcupateText.Location = new Point(7, 196);
+            lblLocuriOcupateText.Name = "lblLocuriOcupateText";
+            lblLocuriOcupateText.Size = new Size(107, 20);
+            lblLocuriOcupateText.TabIndex = 10;
+            lblLocuriOcupateText.Text = "Locuri ocupate";
+            // 
+            // lblLocuriOcupate
+            // 
+            lblLocuriOcupate.AutoSize = true;
+            lblLocuriOcupate.Location = new Point(301, 205);
+            lblLocuriOcupate.Name = "lblLocuriOcupate";
+            lblLocuriOcupate.Size = new Size(31, 20);
+            lblLocuriOcupate.TabIndex = 9;
+            lblLocuriOcupate.Text = "0/0";
+            // 
+            // lblCurs
+            // 
+            lblCurs.AutoSize = true;
+            lblCurs.Location = new Point(14, 6);
+            lblCurs.Name = "lblCurs";
+            lblCurs.Size = new Size(37, 20);
+            lblCurs.TabIndex = 8;
+            lblCurs.Text = "Curs";
+            // 
+            // prgLocuriOcupate
+            // 
+            prgLocuriOcupate.Location = new Point(115, 196);
+            prgLocuriOcupate.Name = "prgLocuriOcupate";
+            prgLocuriOcupate.Size = new Size(180, 29);
+            prgLocuriOcupate.TabIndex = 7;
+            // 
+            // lblLocuriDorite
+            // 
+            lblLocuriDorite.AutoSize = true;
+            lblLocuriDorite.Location = new Point(14, 134);
+            lblLocuriDorite.Name = "lblLocuriDorite";
+            lblLocuriDorite.Size = new Size(93, 20);
+            lblLocuriDorite.TabIndex = 6;
+            lblLocuriDorite.Text = "Locuri dorite";
+            // 
+            // trkLocuriDorite
+            // 
+            trkLocuriDorite.Location = new Point(125, 121);
+            trkLocuriDorite.Maximum = 5;
+            trkLocuriDorite.Minimum = 1;
+            trkLocuriDorite.Name = "trkLocuriDorite";
+            trkLocuriDorite.Size = new Size(130, 56);
+            trkLocuriDorite.TabIndex = 5;
+            trkLocuriDorite.Value = 1;
+            // 
+            // lblDataInscrierii
+            // 
+            lblDataInscrierii.AutoSize = true;
+            lblDataInscrierii.Location = new Point(14, 88);
+            lblDataInscrierii.Name = "lblDataInscrierii";
+            lblDataInscrierii.Size = new Size(100, 20);
+            lblDataInscrierii.TabIndex = 4;
+            lblDataInscrierii.Text = "Data inscrierii";
+            // 
+            // dtpDataInscrierii
+            // 
+            dtpDataInscrierii.Format = DateTimePickerFormat.Short;
+            dtpDataInscrierii.Location = new Point(120, 88);
+            dtpDataInscrierii.Name = "dtpDataInscrierii";
+            dtpDataInscrierii.Size = new Size(250, 27);
+            dtpDataInscrierii.TabIndex = 3;
+            dtpDataInscrierii.Value = new DateTime(2026, 12, 1, 14, 42, 17, 0);
+            // 
+            // lblVarstaInscriere
+            // 
+            lblVarstaInscriere.AutoSize = true;
+            lblVarstaInscriere.Location = new Point(14, 47);
+            lblVarstaInscriere.Name = "lblVarstaInscriere";
+            lblVarstaInscriere.Size = new Size(49, 20);
+            lblVarstaInscriere.TabIndex = 2;
+            lblVarstaInscriere.Text = "Varsta";
+            // 
+            // nudVarsta
+            // 
+            nudVarsta.Location = new Point(115, 47);
+            nudVarsta.Maximum = new decimal(new int[] { 99, 0, 0, 0 });
+            nudVarsta.Minimum = new decimal(new int[] { 5, 0, 0, 0 });
+            nudVarsta.Name = "nudVarsta";
+            nudVarsta.Size = new Size(150, 27);
+            nudVarsta.TabIndex = 1;
+            nudVarsta.Value = new decimal(new int[] { 18, 0, 0, 0 });
+            // 
+            // cmbCurs
+            // 
+            cmbCurs.FormattingEnabled = true;
+            cmbCurs.Location = new Point(115, 6);
+            cmbCurs.Name = "cmbCurs";
+            cmbCurs.Size = new Size(151, 28);
+            cmbCurs.TabIndex = 0;
+            // 
+            // tabPage10
+            // 
+            tabPage10.Controls.Add(chkCeasPornit);
+            tabPage10.Controls.Add(lblCeas);
+            tabPage10.Controls.Add(pictureBoxPoza);
+            tabPage10.Controls.Add(btnAlegePoza);
+            tabPage10.Location = new Point(4, 29);
+            tabPage10.Name = "tabPage10";
+            tabPage10.Size = new Size(534, 280);
+            tabPage10.TabIndex = 4;
+            tabPage10.Text = "Poza si ceas";
+            tabPage10.UseVisualStyleBackColor = true;
             // 
             // contToolStripMenuItem
             // 
@@ -70,20 +558,20 @@
             // erikaToolStripMenuItem
             // 
             erikaToolStripMenuItem.Name = "erikaToolStripMenuItem";
-            erikaToolStripMenuItem.Size = new Size(224, 26);
+            erikaToolStripMenuItem.Size = new Size(127, 26);
             erikaToolStripMenuItem.Text = "Profil";
             // 
             // ceMaiFaciToolStripMenuItem
             // 
             ceMaiFaciToolStripMenuItem.Name = "ceMaiFaciToolStripMenuItem";
-            ceMaiFaciToolStripMenuItem.Size = new Size(224, 26);
+            ceMaiFaciToolStripMenuItem.Size = new Size(127, 26);
             ceMaiFaciToolStripMenuItem.Text = "Iesire";
             ceMaiFaciToolStripMenuItem.Click += ceMaiFaciToolStripMenuItem_Click;
             // 
             // fisierToolStripMenuItem
             // 
             fisierToolStripMenuItem.Name = "fisierToolStripMenuItem";
-            fisierToolStripMenuItem.Size = new Size(224, 26);
+            fisierToolStripMenuItem.Size = new Size(127, 26);
             fisierToolStripMenuItem.Text = " ";
             // 
             // bineToolStripMenuItem
@@ -128,115 +616,154 @@
             pozaSiCeasToolStripMenuItem.Text = "Poza si ceas";
             pozaSiCeasToolStripMenuItem.Click += pozaSiCeasToolStripMenuItem_Click;
             // 
-            // Studenti
+            // menuStrip1
             // 
-            Studenti.Controls.Add(tabPage1);
-            Studenti.Controls.Add(tabPage2);
-            Studenti.Controls.Add(tabPage3);
-            Studenti.Controls.Add(tabPage4);
-            Studenti.Controls.Add(tabPage5);
-            Studenti.Location = new Point(12, 83);
-            Studenti.Name = "Studenti";
-            Studenti.SelectedIndex = 0;
-            Studenti.Size = new Size(376, 125);
-            Studenti.TabIndex = 1;
+            menuStrip1.ImageScalingSize = new Size(20, 20);
+            menuStrip1.Items.AddRange(new ToolStripItem[] { contToolStripMenuItem, bineToolStripMenuItem });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(800, 28);
+            menuStrip1.TabIndex = 0;
+            menuStrip1.Text = "menuStrip1";
             // 
-            // tabPage1
+            // btnAlegePoza
             // 
-            tabPage1.Location = new Point(4, 29);
-            tabPage1.Name = "tabPage1";
-            tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(368, 92);
-            tabPage1.TabIndex = 0;
-            tabPage1.Text = "Studenti";
-            tabPage1.UseVisualStyleBackColor = true;
+            btnAlegePoza.Location = new Point(34, 206);
+            btnAlegePoza.Name = "btnAlegePoza";
+            btnAlegePoza.Size = new Size(94, 29);
+            btnAlegePoza.TabIndex = 0;
+            btnAlegePoza.Text = "Alege poza";
+            btnAlegePoza.UseVisualStyleBackColor = true;
             // 
-            // tabPage2
+            // pictureBoxPoza
             // 
-            tabPage2.Location = new Point(4, 29);
-            tabPage2.Name = "tabPage2";
-            tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(368, 92);
-            tabPage2.TabIndex = 1;
-            tabPage2.Text = "Cursuri";
-            tabPage2.UseVisualStyleBackColor = true;
+            pictureBoxPoza.Location = new Point(24, 18);
+            pictureBoxPoza.Name = "pictureBoxPoza";
+            pictureBoxPoza.Size = new Size(210, 175);
+            pictureBoxPoza.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBoxPoza.TabIndex = 1;
+            pictureBoxPoza.TabStop = false;
             // 
-            // tabPage3
+            // lblCeas
             // 
-            tabPage3.Location = new Point(4, 29);
-            tabPage3.Name = "tabPage3";
-            tabPage3.Size = new Size(368, 92);
-            tabPage3.TabIndex = 2;
-            tabPage3.Text = " Optiuni";
-            tabPage3.UseVisualStyleBackColor = true;
+            lblCeas.AutoSize = true;
+            lblCeas.Location = new Point(320, 42);
+            lblCeas.Name = "lblCeas";
+            lblCeas.Size = new Size(63, 20);
+            lblCeas.TabIndex = 2;
+            lblCeas.Text = "00:00:00";
             // 
-            // tabPage4
+            // chkCeasPornit
             // 
-            tabPage4.Location = new Point(4, 29);
-            tabPage4.Name = "tabPage4";
-            tabPage4.Size = new Size(368, 92);
-            tabPage4.TabIndex = 3;
-            tabPage4.Text = "Inscriere";
-            tabPage4.UseVisualStyleBackColor = true;
-            // 
-            // tabPage5
-            // 
-            tabPage5.Location = new Point(4, 29);
-            tabPage5.Name = "tabPage5";
-            tabPage5.Size = new Size(368, 92);
-            tabPage5.TabIndex = 4;
-            tabPage5.Text = "Poza si ceas";
-            tabPage5.UseVisualStyleBackColor = true;
-            // 
-            // lblSalut
-            // 
-            lblSalut.AutoSize = true;
-            lblSalut.Location = new Point(16, 48);
-            lblSalut.Name = "lblSalut";
-            lblSalut.Size = new Size(42, 20);
-            lblSalut.TabIndex = 2;
-            lblSalut.Text = "Salut";
-            lblSalut.Click += lblSalut_Click;
+            chkCeasPornit.AutoSize = true;
+            chkCeasPornit.Location = new Point(320, 101);
+            chkCeasPornit.Name = "chkCeasPornit";
+            chkCeasPornit.Size = new Size(106, 24);
+            chkCeasPornit.TabIndex = 3;
+            chkCeasPornit.Text = "Ceas pornit";
+            chkCeasPornit.UseVisualStyleBackColor = true;
             // 
             // FormaPrincipala
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
-            Controls.Add(lblSalut);
             Controls.Add(Studenti);
+            Controls.Add(btnAdauga);
+            Controls.Add(txtPrenume);
+            Controls.Add(btnSterge);
+            Controls.Add(lblVarsta);
+            Controls.Add(lblEmail);
+            Controls.Add(lblNume);
+            Controls.Add(lblSalut);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "FormaPrincipala";
-            Text = "FormaPrincipala";
+            Text = " ";
+            WindowState = FormWindowState.Maximized;
             FormClosed += FormaPrincipala_FormClosed;
             Load += FormaPrincipala_Load;
+            Studenti.ResumeLayout(false);
+            tabPage6.ResumeLayout(false);
+            tabPage7.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvCursuri).EndInit();
+            tabPage8.ResumeLayout(false);
+            tabPage8.PerformLayout();
+            grpFundal.ResumeLayout(false);
+            grpFundal.PerformLayout();
+            grpCuloare.ResumeLayout(false);
+            grpCuloare.PerformLayout();
+            tabPage9.ResumeLayout(false);
+            tabPage9.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)trkLocuriDorite).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudVarsta).EndInit();
+            tabPage10.ResumeLayout(false);
+            tabPage10.PerformLayout();
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
-            Studenti.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBoxPoza).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-
-        private MenuStrip menuStrip1;
+        private Label lblSalut;
+        private Label lblNume;
+        private Label lblEmail;
+        private Label lblVarsta;
+        private Button btnSterge;
+        private TextBox txtPrenume;
+        private Button btnAdauga;
+        private TabPage tabPage5;
+        private TabPage tabPage4;
+        private TabPage tabPage3;
+        private TabPage tabPage2;
+        private TabPage tabPage1;
+        private ComboBox cmbFiltru;
+        private ListBox lstStudenti;
+        private TabControl Studenti;
+        private TabPage tabPage6;
+        private TabPage tabPage7;
+        private TabPage tabPage8;
+        private TabPage tabPage9;
+        private TabPage tabPage10;
+        private DataGridView dgvCursuri;
         private ToolStripMenuItem contToolStripMenuItem;
         private ToolStripMenuItem erikaToolStripMenuItem;
         private ToolStripMenuItem ceMaiFaciToolStripMenuItem;
-        private ToolStripMenuItem bineToolStripMenuItem;
         private ToolStripMenuItem fisierToolStripMenuItem;
+        private ToolStripMenuItem bineToolStripMenuItem;
         private ToolStripMenuItem studentiToolStripMenuItem;
         private ToolStripMenuItem cursuriToolStripMenuItem;
         private ToolStripMenuItem optiuniToolStripMenuItem;
         private ToolStripMenuItem inscriereToolStripMenuItem;
         private ToolStripMenuItem pozaSiCeasToolStripMenuItem;
-        private TabControl Studenti;
-        private TabPage tabPage1;
-        private TabPage tabPage2;
-        private TabPage tabPage3;
-        private TabPage tabPage4;
-        private TabPage tabPage5;
-        private Label lblSalut;
+        private MenuStrip menuStrip1;
+        private CheckBox chkBold;
+        private Label lblProba;
+        private CheckBox chkItalic;
+        private GroupBox grpCuloare;
+        private RadioButton rbAlbastru;
+        private RadioButton rbRosu;
+        private RadioButton rbNegru;
+        private GroupBox grpFundal;
+        private RadioButton rbFundalGalben;
+        private RadioButton rbFundalAlb;
+        private ComboBox cmbCurs;
+        private DateTimePicker dtpDataInscrierii;
+        private Label lblVarstaInscriere;
+        private NumericUpDown nudVarsta;
+        private Label lblLocuriOcupate;
+        private Label lblCurs;
+        private ProgressBar prgLocuriOcupate;
+        private Label lblLocuriDorite;
+        private TrackBar trkLocuriDorite;
+        private Label lblDataInscrierii;
+        private Button btnInscrieMa;
+        private Label lblLocuriOcupateText;
+        private PictureBox pictureBoxPoza;
+        private Button btnAlegePoza;
+        private CheckBox chkCeasPornit;
+        private Label lblCeas;
     }
 }
