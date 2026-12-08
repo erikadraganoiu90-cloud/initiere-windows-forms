@@ -59,8 +59,8 @@
             chkBold = new CheckBox();
             lblProba = new Label();
             tabPageInscriere = new TabPage();
-            lblValoareLocuriDorite = new Label();
             btnInscrieMa = new Button();
+            lblValoareLocuriDorite = new Label();
             lblLocuriOcupateText = new Label();
             lblLocuriOcupate = new Label();
             lblCurs = new Label();
@@ -73,10 +73,10 @@
             nudVarsta = new NumericUpDown();
             cmbCurs = new ComboBox();
             tabPagePozaSiCeas = new TabPage();
+            btnAlegePoza = new Button();
             chkCeasPornit = new CheckBox();
             lblCeas = new Label();
             pictureBoxPoza = new PictureBox();
-            btnAlegePoza = new Button();
             contToolStripMenuItem = new ToolStripMenuItem();
             ProfilToolStripMenuItem = new ToolStripMenuItem();
             IesireToolStripMenuItem = new ToolStripMenuItem();
@@ -87,8 +87,10 @@
             optiuniToolStripMenuItem = new ToolStripMenuItem();
             inscriereToolStripMenuItem = new ToolStripMenuItem();
             pozaSiCeasToolStripMenuItem = new ToolStripMenuItem();
+            exercitiiToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1 = new MenuStrip();
             timer1 = new System.Windows.Forms.Timer(components);
+            ofdCoperta = new OpenFileDialog();
             TabControlPrincipal.SuspendLayout();
             tabPageStudenti.SuspendLayout();
             tabPageCursuri.SuspendLayout();
@@ -407,8 +409,8 @@
             // 
             // tabPageInscriere
             // 
-            tabPageInscriere.Controls.Add(lblValoareLocuriDorite);
             tabPageInscriere.Controls.Add(btnInscrieMa);
+            tabPageInscriere.Controls.Add(lblValoareLocuriDorite);
             tabPageInscriere.Controls.Add(lblLocuriOcupateText);
             tabPageInscriere.Controls.Add(lblLocuriOcupate);
             tabPageInscriere.Controls.Add(lblCurs);
@@ -427,6 +429,16 @@
             tabPageInscriere.Text = "Înscriere";
             tabPageInscriere.UseVisualStyleBackColor = true;
             // 
+            // btnInscrieMa
+            // 
+            btnInscrieMa.Location = new Point(77, 231);
+            btnInscrieMa.Name = "btnInscrieMa";
+            btnInscrieMa.Size = new Size(94, 29);
+            btnInscrieMa.TabIndex = 11;
+            btnInscrieMa.Text = "Înscrie-mă";
+            btnInscrieMa.UseVisualStyleBackColor = true;
+            btnInscrieMa.Click += btnInscrieMa_Click;
+            // 
             // lblValoareLocuriDorite
             // 
             lblValoareLocuriDorite.AutoSize = true;
@@ -435,16 +447,6 @@
             lblValoareLocuriDorite.Size = new Size(17, 20);
             lblValoareLocuriDorite.TabIndex = 12;
             lblValoareLocuriDorite.Text = "1";
-            // 
-            // btnInscrieMa
-            // 
-            btnInscrieMa.Location = new Point(125, 248);
-            btnInscrieMa.Name = "btnInscrieMa";
-            btnInscrieMa.Size = new Size(94, 29);
-            btnInscrieMa.TabIndex = 11;
-            btnInscrieMa.Text = "Înscrie-mă";
-            btnInscrieMa.UseVisualStyleBackColor = true;
-            btnInscrieMa.Click += btnInscrieMa_Click;
             // 
             // lblLocuriOcupateText
             // 
@@ -548,16 +550,26 @@
             // 
             // tabPagePozaSiCeas
             // 
+            tabPagePozaSiCeas.Controls.Add(btnAlegePoza);
             tabPagePozaSiCeas.Controls.Add(chkCeasPornit);
             tabPagePozaSiCeas.Controls.Add(lblCeas);
             tabPagePozaSiCeas.Controls.Add(pictureBoxPoza);
-            tabPagePozaSiCeas.Controls.Add(btnAlegePoza);
             tabPagePozaSiCeas.Location = new Point(4, 29);
             tabPagePozaSiCeas.Name = "tabPagePozaSiCeas";
             tabPagePozaSiCeas.Size = new Size(534, 280);
             tabPagePozaSiCeas.TabIndex = 4;
             tabPagePozaSiCeas.Text = "Poză și ceas";
             tabPagePozaSiCeas.UseVisualStyleBackColor = true;
+            // 
+            // btnAlegePoza
+            // 
+            btnAlegePoza.Location = new Point(45, 220);
+            btnAlegePoza.Name = "btnAlegePoza";
+            btnAlegePoza.Size = new Size(143, 29);
+            btnAlegePoza.TabIndex = 4;
+            btnAlegePoza.Text = "Alege o poza";
+            btnAlegePoza.UseVisualStyleBackColor = true;
+            btnAlegePoza.Click += btnAlegePoza_Click_1;
             // 
             // chkCeasPornit
             // 
@@ -568,6 +580,7 @@
             chkCeasPornit.TabIndex = 3;
             chkCeasPornit.Text = "Ceas pornit";
             chkCeasPornit.UseVisualStyleBackColor = true;
+            chkCeasPornit.CheckedChanged += chkCeasPornit_CheckedChanged;
             // 
             // lblCeas
             // 
@@ -587,15 +600,6 @@
             pictureBoxPoza.TabIndex = 1;
             pictureBoxPoza.TabStop = false;
             // 
-            // btnAlegePoza
-            // 
-            btnAlegePoza.Location = new Point(34, 206);
-            btnAlegePoza.Name = "btnAlegePoza";
-            btnAlegePoza.Size = new Size(94, 29);
-            btnAlegePoza.TabIndex = 0;
-            btnAlegePoza.Text = "Alege poza";
-            btnAlegePoza.UseVisualStyleBackColor = true;
-            // 
             // contToolStripMenuItem
             // 
             contToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { ProfilToolStripMenuItem, IesireToolStripMenuItem, fisierToolStripMenuItem });
@@ -606,25 +610,26 @@
             // ProfilToolStripMenuItem
             // 
             ProfilToolStripMenuItem.Name = "ProfilToolStripMenuItem";
-            ProfilToolStripMenuItem.Size = new Size(127, 26);
+            ProfilToolStripMenuItem.Size = new Size(224, 26);
             ProfilToolStripMenuItem.Text = "Profil";
+            ProfilToolStripMenuItem.Click += ProfilToolStripMenuItem_Click;
             // 
             // IesireToolStripMenuItem
             // 
             IesireToolStripMenuItem.Name = "IesireToolStripMenuItem";
-            IesireToolStripMenuItem.Size = new Size(127, 26);
+            IesireToolStripMenuItem.Size = new Size(224, 26);
             IesireToolStripMenuItem.Text = "Ieșire";
             IesireToolStripMenuItem.Click += ceMaiFaciToolStripMenuItem_Click;
             // 
             // fisierToolStripMenuItem
             // 
             fisierToolStripMenuItem.Name = "fisierToolStripMenuItem";
-            fisierToolStripMenuItem.Size = new Size(127, 26);
+            fisierToolStripMenuItem.Size = new Size(224, 26);
             fisierToolStripMenuItem.Text = " ";
             // 
             // NavigareToolStripMenuItem
             // 
-            NavigareToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { studentiToolStripMenuItem, cursuriToolStripMenuItem, optiuniToolStripMenuItem, inscriereToolStripMenuItem, pozaSiCeasToolStripMenuItem });
+            NavigareToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { studentiToolStripMenuItem, cursuriToolStripMenuItem, optiuniToolStripMenuItem, inscriereToolStripMenuItem, pozaSiCeasToolStripMenuItem, exercitiiToolStripMenuItem });
             NavigareToolStripMenuItem.Name = "NavigareToolStripMenuItem";
             NavigareToolStripMenuItem.Size = new Size(83, 24);
             NavigareToolStripMenuItem.Text = "Navigare";
@@ -632,37 +637,44 @@
             // studentiToolStripMenuItem
             // 
             studentiToolStripMenuItem.Name = "studentiToolStripMenuItem";
-            studentiToolStripMenuItem.Size = new Size(170, 26);
+            studentiToolStripMenuItem.Size = new Size(224, 26);
             studentiToolStripMenuItem.Text = "Studenți";
             studentiToolStripMenuItem.Click += studentiToolStripMenuItem_Click;
             // 
             // cursuriToolStripMenuItem
             // 
             cursuriToolStripMenuItem.Name = "cursuriToolStripMenuItem";
-            cursuriToolStripMenuItem.Size = new Size(170, 26);
+            cursuriToolStripMenuItem.Size = new Size(224, 26);
             cursuriToolStripMenuItem.Text = "Cursuri";
             cursuriToolStripMenuItem.Click += cursuriToolStripMenuItem_Click;
             // 
             // optiuniToolStripMenuItem
             // 
             optiuniToolStripMenuItem.Name = "optiuniToolStripMenuItem";
-            optiuniToolStripMenuItem.Size = new Size(170, 26);
+            optiuniToolStripMenuItem.Size = new Size(224, 26);
             optiuniToolStripMenuItem.Text = "Opțiuni";
             optiuniToolStripMenuItem.Click += optiuniToolStripMenuItem_Click;
             // 
             // inscriereToolStripMenuItem
             // 
             inscriereToolStripMenuItem.Name = "inscriereToolStripMenuItem";
-            inscriereToolStripMenuItem.Size = new Size(170, 26);
+            inscriereToolStripMenuItem.Size = new Size(224, 26);
             inscriereToolStripMenuItem.Text = "Înscriere ";
             inscriereToolStripMenuItem.Click += inscriereToolStripMenuItem_Click;
             // 
             // pozaSiCeasToolStripMenuItem
             // 
             pozaSiCeasToolStripMenuItem.Name = "pozaSiCeasToolStripMenuItem";
-            pozaSiCeasToolStripMenuItem.Size = new Size(170, 26);
+            pozaSiCeasToolStripMenuItem.Size = new Size(224, 26);
             pozaSiCeasToolStripMenuItem.Text = "Poză și ceas";
             pozaSiCeasToolStripMenuItem.Click += pozaSiCeasToolStripMenuItem_Click;
+            // 
+            // exercitiiToolStripMenuItem
+            // 
+            exercitiiToolStripMenuItem.Name = "exercitiiToolStripMenuItem";
+            exercitiiToolStripMenuItem.Size = new Size(224, 26);
+            exercitiiToolStripMenuItem.Text = "Exerciţii";
+            exercitiiToolStripMenuItem.Click += exercitiiToolStripMenuItem_Click;
             // 
             // menuStrip1
             // 
@@ -678,6 +690,12 @@
             // 
             timer1.Interval = 1000;
             timer1.Tick += timer1_Tick;
+            // 
+            // ofdCoperta
+            // 
+            ofdCoperta.FileName = "openFileDialog1";
+            ofdCoperta.Filter = "Imagini|*.jpg:*.png|Toate fișierele|*.*";
+            ofdCoperta.Title = "Alege poza";
             // 
             // FormaPrincipala
             // 
@@ -778,10 +796,12 @@
         private Button btnInscrieMa;
         private Label lblLocuriOcupateText;
         private PictureBox pictureBoxPoza;
-        private Button btnAlegePoza;
         private CheckBox chkCeasPornit;
         private Label lblCeas;
         private System.Windows.Forms.Timer timer1;
         private Label lblValoareLocuriDorite;
+        private OpenFileDialog ofdCoperta;
+        private Button btnAlegePoza;
+        private ToolStripMenuItem exercitiiToolStripMenuItem;
     }
 }

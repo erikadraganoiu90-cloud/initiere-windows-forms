@@ -354,12 +354,49 @@ namespace initiere_windows_forms
 
         private void timer1_Tick(object sender, EventArgs e)
         {
+            lblCeas.Text = DateTime.Now.ToString("HH:mm:ss");
 
         }
 
         private void trkLocuriDorite_Scroll(object sender, EventArgs e)
         {
             lblValoareLocuriDorite.Text = trkLocuriDorite.Value.ToString();
+        }
+
+        private void chkCeasPornit_CheckedChanged(object sender, EventArgs e)
+        {
+            timer1.Enabled = chkCeasPornit.Checked;
+        }
+
+
+
+        private void btnAlegePoza_Click_1(object sender, EventArgs e)
+        {
+            if (ofdCoperta.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    pictureBoxPoza.Image = Image.FromFile(ofdCoperta.FileName);
+                }
+                catch (Exception)
+                {
+                    MessageBox.Show("Fişierul nu poate fi deschisca imagine.");
+                }
+            }
+        }
+
+        private void ProfilToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (FormProfil f = new FormProfil())
+            {
+                f.ShowDialog(this);
+            }
+        }
+
+        private void exercitiiToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormExercitii formular = new FormExercitii();
+            formular.Show();
         }
     }
 }
